@@ -113,8 +113,93 @@
         const lastPricesAbove1000Index = STOCK_PRICES.findLastIndex(price => price > 1000)
         document.write(`<h3>   13)Знайти індекс останньої ціни, що більше за 1000: ${lastPricesAbove1000Index}</h3>`)
 
-        
+
         document.write(' </div >')
+
+
+
+
+        // Герой комп'ютерної гри, що володіє силою у 25 балів, знаходиться в круглому залі, з якого ведуть 10 закритих дверей. За кожними дверима героя чекає або магічний артефакт, що дарує силу від 10 до 80 балів, або монстр, що має силу від 5 до 100 балів, з яким герою потрібно битися. Битву виграє персонаж, що володіє найбільшою силою; якщо сили рівні, перемагає герой. Потрібно:
+        // Організувати введення інформації про те, що знаходиться за дверима, або заповнити її, використовуючи генератор випадкових чисел
+        // Вивести цю саму інформацію на екран в зрозумілому табличному вигляді
+        // Порахувати, за скількома дверима героя чекає смерть. Рекурсивний
+        // Вивести номери дверей в тому порядку, в якому слід їх відкривати герою, щоб залишитися в живих, якщо таке можливо
+
+        const NUM_DOORS = 10;
+        let heroPower = 25;
+
+        function generateRandom(min, max) {
+            return min + Math.floor(Math.random() * (max - min + 1))
+
+        }
+        function askDoorInfo(arrDoors, index) {
+            const type = prompt(`Двері ${index + 1} (artifact/monster):`).toLowerCase()
+            const power = parseInt(prompt(`Сила за дверима ${index + 1}:`));
+            arrDoors.push({ type, power })
+            return arrDoors
+        }
+        function generateRandomDoor(arrDoors) {
+            const isArtifact = Math.random() < 0.5 // 50% шанс
+            isArtifact ? arrDoors.push({ type: 'artifact', power: generateRandom(10, 80) }) :
+                arrDoors.push({ type: 'monster', power: generateRandom(5, 100) })
+        }
+        function generateDoorOutcome(type) {
+            const doors = []
+            for (let i = 0; i < NUM_DOORS; i++) {
+                type ? generateRandomDoor(doors) : askDoorInfo(doors, i)
+            }
+            return doors
+        }
+        const doorsArr = generateDoorOutcome(true)
+        generateDoorOutcome(true)
+        function generateTable(doors) {
+            let table = '<table border="1"><thead> <tr><th>№</th> <th>Тип</th> <th>Сила</th> </tr>  </thead> <tbody>'
+            doors.forEach((door, index) => {
+                const className = door.type === 'artifact' ? 'artifact' : 'monster';
+                table += '<tr>'
+                table += `<td>${index + 1}</td>`
+                table += `<td>${door.type}</td>`
+                table += `<td>${door.power}</td>`
+                table += '</tr>'
+            });
+            table += '</tbody></table> '
+            return table
+        }
+        function countDeadlyDoors(doors, index = 0) {
+            if (index >= doors.length) return 0
+            const door = doors[index]
+            const deadly = door.type === 'monster' && door.power > heroPower ? 1 : 0
+            return deadly + countDeadlyDoors(doors, index + 1)
+        }
+
+        function safeOrderDoors(doors) {
+            let currentPower = heroPower
+            const safeOrder = []
+            doorsArr.forEach((door, index) => {
+                if (door.type === 'artifact') {
+                    currentPower += door.power
+                    safeOrder.push(index + 1)
+                }
+            })
+            doorsArr.forEach((door, index) => {
+                if (door.type === 'monster' && door.power > heroPower && !safeOrder.includes(index + 1)) {
+                    safeOrder.push(index + 1)
+                }
+            })
+            return safeOrder
+        }
+
+        const doors = generateDoorOutcome(true); // true = автоматична генерація
+        document.write(generateTable(doorsArr))
+
+        const deadlyCount = countDeadlyDoors(doorsArr)
+        document.write(`Кількість дверей, що загрожують смерті:${deadlyCount}<br>`)
+
+        const order = safeOrderDoors(doorsArr);
+        document.write(`Порядок відкриття дверей, щоб залишитися в живих:${order}`)
+
+
+
     </script>
 
 
