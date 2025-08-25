@@ -66,18 +66,14 @@
         //==================================================================================================================
         //  6)Визначити, чи є ціна, що менше 1000
 
-        const pricesBelow1000Bool = STOCK_PRICES.some((price) => {
-            price < 1000
-        });
-        pricesBelow1000Bool ? document.write('no') : document.write('yes')
+        const pricesBelow1000Bool = STOCK_PRICES.some((price) =>price < 1000)
+        pricesBelow1000Bool ? document.write('yes') : document.write('no')
         document.write('<br>')
         //==================================================================================================================
         //   7)Визначати, чи усі ціни більше за 1000
 
-        const pricesAbove1000Bool = STOCK_PRICES.every((price) => {
-            price > 1000
-        });
-        pricesBelow1000Bool ? document.write('yes') : document.write('no')
+        const pricesAbove1000Bool = STOCK_PRICES.every((price) => price > 1000);
+        pricesAbove1000Bool ? document.write('yes') : document.write('no')
         //==================================================================================================================
         //  8)Підрахувати кількість цін, що більше за 1000
 
